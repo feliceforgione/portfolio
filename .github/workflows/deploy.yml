@@ -46,7 +46,7 @@ jobs:
         # the request never reached Coolify's API
         run: |
           status=$(curl --silent --show-error --output response.txt --write-out '%{http_code}' \
-            --request GET "${{ secrets.COOLIFY_WEBHOOK }}" \
+            --request POST "${{ secrets.COOLIFY_WEBHOOK }}" \
             --header "Authorization: Bearer ${{ secrets.COOLIFY_TOKEN }}")
           cat response.txt; echo
           if [ "$status" != "200" ]; then
