@@ -45,11 +45,16 @@ jobs:
         # Fail unless Coolify answers 200; a redirect (e.g. Cloudflare 302) means
         # the request never reached Coolify's API
         run: |
-          status=$(curl --silent --show-error --output response.txt --write-out '%{http_code}' \
+          status=$(curl --silent --show-error --output response.txt --dump-header headers.txt \
+            --write-out '%{http_code}' \
             --request POST "${{ secrets.COOLIFY_WEBHOOK }}" \
             --header "Authorization: Bearer ${{ secrets.COOLIFY_TOKEN }}")
           cat response.txt; echo
           if [ "$status" != "200" ]; then
+            location=$(grep -i '^location:' headers.txt | cut -d' ' -f2- | tr -d '\r')
+            if [ -n "$location" ]; then
+              echo "Redirected to: $location"
+            fi
             echo "::error::Coolify deploy trigger returned HTTP $status (expected 200)"
             exit 1
           fi
