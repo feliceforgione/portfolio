@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "prepare": "husky",
-    "test": "jest"
+    "test": "jest",
+    "scan": "grype dir:. --only-fixed --fail-on high"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.1.2",
