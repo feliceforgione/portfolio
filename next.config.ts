@@ -5,7 +5,8 @@ const withVanillaExtract = createVanillaExtractPlugin();
 
 /** @type {import('next').NextConfig} */
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Self-contained server bundle for the Docker image (see Dockerfile)
+  output: 'standalone',
 };
 
 export default withVanillaExtract(nextConfig);

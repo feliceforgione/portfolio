@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.github
+.husky
+.swc
+coverage
+playwright-report
+test-results
+*.tsbuildinfo
+.env*
+npm-debug.log*
+Dockerfile
+.dockerignore
+README.md
