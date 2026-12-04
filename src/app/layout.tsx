@@ -6,7 +6,6 @@ import { Navbar } from '@/components/NavBar';
 import SocialNavBar from '@/components/SocialNavBar';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
-import { ReactScan } from '@/lib/reactscan';
 import Footer from '@/components/Footer';
 
 const geistSans = Geist({
@@ -41,7 +40,6 @@ export default function RootLayout({
         lang="en"
         className="scrollbar-thin scrollbar-thumb-sky-800 scrollbar-track-slate-800"
       >
-        {process.env.NODE_ENV === 'development' && <ReactScan />}
         <body
           className={`${geistSans.variable} ${geistMono.variable} antialiased `}
         >
