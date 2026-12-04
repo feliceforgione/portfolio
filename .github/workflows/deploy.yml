@@ -42,7 +42,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Coolify deploy
+        # Fail unless Coolify answers 200; a redirect (e.g. Cloudflare 302) means
+        # the request never reached Coolify's API
         run: |
-          curl --fail-with-body --silent --show-error \
+          status=$(curl --silent --show-error --output response.txt --write-out '%{http_code}' \
             --request GET "${{ secrets.COOLIFY_WEBHOOK }}" \
-            --header "Authorization: Bearer ${{ secrets.COOLIFY_TOKEN }}"
+            --header "Authorization: Bearer ${{ secrets.COOLIFY_TOKEN }}")
+          cat response.txt; echo
+          if [ "$status" != "200" ]; then
+            echo "::error::Coolify deploy trigger returned HTTP $status (expected 200)"
+            exit 1
+          fi
