@@ -24,11 +24,13 @@ RUN npm run build
 
 # ---- runner: minimal runtime image, no npm ----
 FROM node:22-alpine AS runner
+# HOSTNAME="::" listens on IPv4 + IPv6: Alpine resolves "localhost" to ::1,
+# so binding 0.0.0.0 made Coolify's health check (wget localhost) fail
 WORKDIR /app
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
-    HOSTNAME=0.0.0.0
+    HOSTNAME="::"
 
 # npm/npx/corepack/yarn aren't needed at runtime; removing them drops their
 # bundled deps (e.g. tar) that vulnerability scanners flag
