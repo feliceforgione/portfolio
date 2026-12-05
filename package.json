@@ -9,7 +9,7 @@
     "lint": "next lint",
     "prepare": "husky",
     "test": "jest",
-    "scan": "grype dir:. --only-fixed --fail-on critical"
+    "scan": "docker build -t portfolio:scan . && grype portfolio:scan --only-fixed --fail-on critical"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.1.2",
